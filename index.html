@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="JEPLO" />
+  <meta property="og:description" content="JEPLO: Joint-Embedding Predictive Learning for LiDAR-Based Legged Locomotion" />
+  <meta property="og:url" content="" />
+
+  <title>JEPLO</title>
+  <link rel="icon" type="image/x-icon" href="static/images/asig_logo.png">
+
+  <!-- Modern fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.2.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+
+<body>
+
+  <!-- Sidebar Navigation -->
+  <!-- choose your icons here: https://fontawesome.com/icons -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <nav class="sidebar-nav">
+        <ul>
+          <!-- ASIG Lab logo as first item -->
+          <li>
+            <a href="https://asig-x.github.io/" class="sidebar-logo external-link">
+              <img src="static/images/asig_logo.png" alt="ASIG Lab">
+              <span>ASIG Lab</span>
+            </a>
+          </li>
+
+          <!-- Content navigation for this page -->
+          <li><a href="#home" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a></li>
+          <li><a href="#abstract" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Abstract</span></a></li>
+          <li><a href="#videos" class="sidebar-link"><i class="fas fa-video"></i><span>Experiments</span></a></li>
+          <li><a href="#citation" class="sidebar-link"><i class="fas fa-quote-right"></i><span>Citation</span></a></li>
+          <li><a href="cad-models.html" class="sidebar-link"><i class="fas fa-cube"></i><span>Hardware Setup</span></a></li>
+          <li><a href="https://huggingface.co/datasets/ASIG-Lab/JEPLO-Dataset" target="_blank" class="sidebar-link"><i class="fa-brands fa-hugging-face" aria-hidden="true"></i><span>Dataset</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="title-container">
+        <h1 class="paper-title">JEPLO: <span class="paper-subtitle">Joint-Embedding Predictive Learning for<br>LiDAR-Based Legged Locomotion</span></h1>
+      </div>
+      <div class="container">
+
+        <!-- Authors -->
+        <div class="authors">
+          <a href="https://asig-x.github.io/qihao-yuan/" target="_blank" class="author">Qihao Yuan<sup>*</sup></a>
+          <a href="https://asig-x.github.io/yixuan-qiu/" target="_blank" class="author">Yixuan Qiu<sup>*</sup></a>
+          <a href="https://asig-x.github.io/ziyu-cao/" target="_blank" class="author">Ziyu Cao<sup>†</sup></a>
+          <a href="https://www.rug.nl/staff/m.cao/?lang=en" target="_blank" class="author">Ming Cao<sup>*</sup></a>
+          <a href="https://kailaili.github.io/" target="_blank" class="author">Kailai Li<sup>†</sup></a>
+        </div>
+
+        <!-- Affiliations -->
+        <div class="affiliations">
+          <span class="affiliation"><sup>*</sup>University of Groningen</span>
+          <span class="affiliation"><sup>†</sup>Linköping University</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a href="https://github.com/ASIG-X/JEPLO" target="_blank" class="btn btn-secondary">
+            <i class="fab fa-github"></i>
+            <span>Code</span>
+          </a>
+          <a href="https://arxiv.org/abs/2609.15770" target="_blank" class="btn btn-secondary">
+            <i class="ai ai-arxiv"></i>
+            <span>arXiv</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=HekLtX37ijs" target="_blank" class="btn btn-secondary">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+          </a>
+          <a href="cad-models.html" class="btn btn-secondary">
+            <i class="fas fa-cube"></i>
+            <span>Hardware Setup</span>
+          </a>
+          <a href="https://huggingface.co/datasets/ASIG-Lab/JEPLO-Dataset" target="_blank" class="btn btn-secondary">
+            <i class="fa-brands fa-hugging-face" aria-hidden="true"></i>
+            <span>Dataset</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container-wide" style="margin-top: 5rem;">
+        <h2 class="section-title"></h2>
+        <div class="video-card">
+          <div class="video-wrapper video-wrapper-yt">
+            <iframe src="https://www.youtube.com/embed/HekLtX37ijs" title="JEPLO Demo" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section class="content-section" id="abstract">
+      <div class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-text">
+          <p>
+          We present JEPLO (Joint-Embedding Predictive learning for legged LOcomotion), a single-stage learning framework for mapping-free, LiDAR-based perceptive locomotion for legged robots. We introduce a proprio-exteroceptive JEPA (PE-JEPA) world model to learn predictive egocentric terrain representations from onboard observations, including raw LiDAR scans. A concurrent JEPA-teacher-student (CJTS) pipeline is further proposed to train a locomotion policy informed by JEPA latent representations in simulation using deep reinforcement learning with a simple reward formulation. The framework achieves successful sim-to-real transfer, enabling omnidirectional traversal of diverse terrains, including long staircases and high boxes, with lightweight onboard computation. Evaluations demonstrate greater robustness than existing perceptive locomotion frameworks, particularly under degraded perception caused by occlusion, sparsity and noise. Further analysis validates JEPLO's ability to retain task-relevant information under these challenging conditions. 
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="videos">
+      <div class="container-wide">
+        <h2 class="section-title">System and Training Pipeline</h2>
+        <div class="training-video">
+          <video controls autoplay muted loop playsinline>
+            <source src="static/videos/web_training.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="robust-locomotion">
+      <div class="container-wide">
+        <h2 class="section-title">Omnidirectional Locomotion</h2>
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Mapping-free perceptive locomotion. Meshes are only used for visualization.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_stairs_forward_updown.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Forward upstairs and downstairs</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_stairs_sideway_updown.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Sideway upstairs and downstairs</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_stairs_backward_updown.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Backward upstairs and downstairs</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_stairs_rotation.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">In-place rotation</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+         <!-- Videos Section -->
+    <section class="content-section" id="outdoor-tests">
+      <div class="container-wide">
+        <h2 class="section-title">Repeated Trials</h2>
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Mapping-free perceptive locomotion. Meshes are only used for visualization.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_repeat_box.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">High box (53 cm, repeated 5 times)</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_repeat_mix.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Mixed terrain (repeated 5 times)</h3>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="outdoor-tests">
+      <div class="container-wide">
+        <h2 class="section-title">Locomotion in Darkness</h2>
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Mapping-free perceptive locomotion. Meshes are only used for visualization.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_dark_stairs.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Forward upstairs and backward downstairs</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_dark_box.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Box jumping</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="sensing-degradation">
+      <div class="container-wide">
+        <h2 class="section-title">Perception Degradation</h2>
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Mapping-free perceptive locomotion. Meshes are only used for visualization.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_degrad_cross.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Cross Occlusion</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_degrad_1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Sparsity (single scan)</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!-- Videos Section -->
+    <section class="content-section" id="outdoor-tests">
+      <div class="container-wide">
+        <h2 class="section-title">Box Climbing</h2>
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Mapping-free perceptive locomotion. Meshes are only used for visualization.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_box_high.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">High box (53 cm)</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_box_two.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Consecutive jumps</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_box_angled.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Angled jumps</h3>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="outdoor-tests">
+      <div class="container-wide">
+        <h2 class="section-title"> Outdoor Tests</h2>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_out_stairs.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Long stairs</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_out_steps.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Outdoor Step</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_out_garage.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Garage</h3>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_out_small.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Narrow space (2x speedup)</h3>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Easter Egg Section -->
+    <section class="content-section alt-bg" id="easter-egg">
+
+      <div class="container">
+        <p class="section-description" style="margin-bottom: 1.5rem; text-align: left; font-size: 1rem;">Oooops</p>
+        <div class="video-wrapper">
+              <video controls autoplay muted loop playsinline>
+                <source src="static/videos/web_failures.mp4" type="video/mp4">
+              </video>
+            </div>
+      </div>
+    </section>
+
+    <!-- Citation Section -->
+    <section class="content-section" id="citation">
+      <div class="container">
+        <h2 class="section-title">Citation</h2>
+        <div class="citation-block">
+          <pre><code>@article{yuan2026jeplo,
+  title={JEPLO: Joint-Embedding Predictive Learning for LiDAR-Based Legged Locomotion}, 
+  author={Yuan, Qihao and Qiu, Yixuan and Cao, Ziyu and Cao, Ming and Li, Kailai},
+  journal={arXiv preprint arXiv:2609.15770},
+  year={2026}
+}</code></pre>
+          <button class="copy-btn" onclick="copyBibtex()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 JEPLO Project. Built with ❤️ by the ASIG Lab.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function copyBibtex() {
+      const code = document.querySelector('.citation-block code').textContent;
+      const btn = document.querySelector('.copy-btn');
+
+      // Try modern clipboard API first
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+          }, 2000);
+        }).catch(() => {
+          fallbackCopy(code, btn);
+        });
+      } else {
+        fallbackCopy(code, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      // Fallback for older browsers or non-HTTPS
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        }, 2000);
+      } catch (err) {
+        btn.innerHTML = '<i class="fas fa-times"></i> Failed';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        }, 2000);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+
+</body>
+
+</html>
